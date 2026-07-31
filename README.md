@@ -8,6 +8,7 @@ A simple and lightweight web application for visualizing and editing a 32-bit he
 - Click any indicator to toggle its state
 - Automatic conversion between sensor states and hexadecimal value
 - Edit the hexadecimal value directly to update all indicators
+- Reset all bits to zero with one button
 - Responsive layout for desktop and mobile devices
 - Modern dark user interface
 - Copy hexadecimal value to clipboard
@@ -22,31 +23,15 @@ Each indicator represents one bit of a 32-bit unsigned integer.
 - Green = bit is set (1)
 - Dark = bit is cleared (0)
 
-Changing either the indicators or the hexadecimal value instantly updates the other.
+Changing either the indicators or the hexadecimal value instantly updates the other. The **Vynulovat** button clears all 32 bits and sets the value to `00000000`.
 
-Example:
+Examples:
 
-```
-00000001
-```
-
-Only bit 0 is active.
-
-```
-FFFFFFFF
-```
-
-All 32 bits are active.
-
-```
-80000000
-```
-
-Only the highest bit (bit 31) is active.
+- `00000001` – only bit 0 is active
+- `FFFFFFFF` – all 32 bits are active
+- `80000000` – only the highest bit (bit 31) is active
 
 ## Use Cases
-
-This tool can be useful for:
 
 - PLC programming
 - Industrial automation
@@ -58,29 +43,13 @@ This tool can be useful for:
 
 ## Installation
 
-### Option 1 – Online
-
-Open the GitHub Pages version in your browser.
-
-### Option 2 – Local
-
-Download the repository and open:
-
-```
-index.html
-```
-
-No installation or build process is required.
+Open the GitHub Pages version in your browser, or download the repository and open `index.html`. No installation or build process is required.
 
 ## Technologies
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Progressive Web App (PWA)
-
-No frameworks or external libraries are used.
+HTML5, CSS3, Vanilla JavaScript and Progressive Web App (PWA). No frameworks or external libraries are used.
 
 ## License
 
 MIT License
+
