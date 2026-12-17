@@ -1,141 +1,127 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1020">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Sensor Panel">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<title>32bit Sensor Panel</title>
-<style>
-:root { --bg:#090d18; --panel:rgba(18,25,45,.82); --panel-border:rgba(255,255,255,.08); --text:#f5f7ff; --muted:#8f9bb8; --inactive:#28324a; --inactive-border:#3a4663; --active:#4ade80; --active-border:#86efac; --active-glow:rgba(74,222,128,.5); --accent:#60a5fa; --danger:#fb7185; }
-* { box-sizing:border-box; }
-body { margin:0; min-height:100vh; font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--text); background:radial-gradient(circle at top left,rgba(37,99,235,.18),transparent 34%),radial-gradient(circle at bottom right,rgba(16,185,129,.12),transparent 38%),var(--bg); display:flex; align-items:center; justify-content:center; padding:24px; }
-.app { width:min(100%,860px); }
-.header { display:flex; justify-content:space-between; align-items:end; gap:16px; margin-bottom:18px; }
-.header h1 { margin:0; font-size:clamp(1.5rem,4vw,2.35rem); letter-spacing:-.04em; }
-.subtitle { margin-top:6px; color:var(--muted); font-size:.95rem; }
-.counter { color:var(--muted); font-variant-numeric:tabular-nums; font-size:.9rem; white-space:nowrap; }
-.panel { background:var(--panel); border:1px solid var(--panel-border); border-radius:28px; padding:clamp(18px,4vw,32px); backdrop-filter:blur(18px); box-shadow:0 30px 80px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.04); }
-.sensors { display:grid; grid-template-columns:repeat(8,1fr); gap:clamp(10px,2vw,18px); }
-.sensor { aspect-ratio:1; border-radius:50%; border:2px solid var(--inactive-border); background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.08),transparent 28%),var(--inactive); color:#c6cee2; font-weight:700; font-size:clamp(.85rem,2.5vw,1.1rem); cursor:pointer; user-select:none; display:grid; place-items:center; transition:transform 140ms ease,background 180ms ease,border-color 180ms ease,color 180ms ease,box-shadow 180ms ease; box-shadow:inset 0 -6px 14px rgba(0,0,0,.25),0 6px 14px rgba(0,0,0,.22); -webkit-tap-highlight-color:transparent; }
-.sensor:hover { transform:translateY(-2px) scale(1.035); }
-.sensor:active { transform:scale(.94); }
-.sensor.active { background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.65),transparent 24%),var(--active); border-color:var(--active-border); color:#052e16; box-shadow:0 0 0 6px rgba(74,222,128,.08),0 0 28px var(--active-glow),inset 0 -7px 14px rgba(5,46,22,.18); }
-.divider { height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent); margin:28px 0 22px; }
-.controls { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:12px; }
-.hex-wrap { position:relative; }
-.hex-prefix { position:absolute; left:16px; top:50%; transform:translateY(-50%); color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:1rem; pointer-events:none; }
-#hexInput { width:100%; height:54px; border:1px solid rgba(255,255,255,.11); border-radius:16px; padding:0 16px 0 43px; background:rgba(7,11,22,.72); color:var(--text); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:clamp(1rem,4vw,1.3rem); font-weight:700; letter-spacing:.12em; outline:none; text-transform:uppercase; transition:border-color 150ms ease,box-shadow 150ms ease; }
-#hexInput:focus { border-color:var(--accent); box-shadow:0 0 0 4px rgba(96,165,250,.12); }
-#hexInput.invalid { border-color:var(--danger); box-shadow:0 0 0 4px rgba(251,113,133,.12); }
-button { border:0; height:54px; border-radius:16px; padding:0 20px; background:linear-gradient(135deg,#3b82f6,#2563eb); color:white; font-weight:700; font-size:.95rem; cursor:pointer; box-shadow:0 10px 24px rgba(37,99,235,.28); transition:transform 140ms ease,filter 140ms ease; }
-button:hover { filter:brightness(1.08); transform:translateY(-1px); }
-button:active { transform:scale(.97); }
-#resetButton { background:rgba(255,255,255,.08); color:#c6cee2; border:1px solid rgba(255,255,255,.11); box-shadow:none; }
-#resetButton:hover { background:rgba(251,113,133,.14); color:#fecdd3; border-color:rgba(251,113,133,.35); }
-.footer-row { display:flex; justify-content:space-between; gap:12px; margin-top:14px; color:var(--muted); font-size:.82rem; }
-#error { color:var(--danger); min-height:1.2em; }
-@media (max-width:650px) {
- body { align-items:flex-start; padding:16px; }
- .panel { border-radius:22px; padding:18px; }
- .sensors { grid-template-columns:repeat(4,1fr); gap:12px; }
- .controls { grid-template-columns:1fr 1fr; }
- .hex-wrap { grid-column:1 / -1; }
- button { width:100%; }
- .header { align-items:start; flex-direction:column; }
-}
-@media (max-width:360px) { .sensors { gap:9px; } .sensor { font-size:.8rem; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111214">
+  <meta name="description" content="Převod mezi 32 senzory a HEX hodnotou. Úprava jednotlivých bitů i celé masky, včetně offline režimu.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BTK Check">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <title>BTK Check · 32bitový panel senzorů</title>
+  <link rel="preload" href="./fonts/dm-mono.woff" as="font" type="font/woff" crossorigin>
+  <script>
+    try {
+      if (localStorage.getItem('btk-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch { /* Storage is optional. */ }
+  </script>
+  <link rel="stylesheet" href="./panel.css">
+  <script src="./mask.js" defer></script>
+  <script src="./panel.js" defer></script>
 </head>
 <body>
-<main class="app">
- <div class="header">
-  <div><h1>32bit Sensor Panel</h1><div class="subtitle">Kliknutím přepínej jednotlivé bity</div></div>
-  <div class="counter"><span id="activeCount">0</span> / 32 aktivních</div>
- </div>
- <section class="panel">
-  <div id="sensors" class="sensors" aria-label="Stavy senzorů"></div>
-  <div class="divider"></div>
-  <div class="controls">
-   <div class="hex-wrap">
-    <span class="hex-prefix">0x</span>
-    <input id="hexInput" type="text" value="00000000" maxlength="8" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Hexadecimální hodnota">
-   </div>
-   <button id="resetButton" type="button">Vynulovat</button>
-   <button id="copyButton" type="button">Kopírovat HEX</button>
-  </div>
-  <div class="footer-row"><span id="error"></span><span>Bit 0 = indikátor 1</span></div>
- </section>
-</main>
-<script>
-const SENSOR_COUNT = 32;
-const STORAGE_KEY = "sensorHex";
-const sensorsContainer = document.getElementById("sensors");
-const hexInput = document.getElementById("hexInput");
-const resetButton = document.getElementById("resetButton");
-const copyButton = document.getElementById("copyButton");
-const activeCount = document.getElementById("activeCount");
-const errorElement = document.getElementById("error");
-const sensorStates = new Array(SENSOR_COUNT).fill(false);
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.25 9a2.8 2.8 0 0 1 5.55.55c0 2.1-2.8 2.16-2.8 4.1M12 17h.01"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m15 5 4 4M4 16 17 3a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5.5V5A2 2 0 0 0 13 3H5a2 2 0 0 0-2 2v8a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+    <symbol id="paste" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1.5"/><path d="M8 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M9 11h6m-6 4h4"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+    <symbol id="all" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m7.5 12 3 3 6-6"/></symbol>
+    <symbol id="invert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 21a9 9 0 0 0 0-18Z"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3.5 4v5h5m-5 0A8.8 8.8 0 1 1 4 16"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="disk" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h10l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2ZM8 3v6h8V3M8 21v-7h9v7"/></symbol>
+  </svg>
 
-function createSensors() {
- for (let bit=0; bit<SENSOR_COUNT; bit++) {
-  const sensor=document.createElement("button");
-  sensor.type="button"; sensor.className="sensor"; sensor.dataset.bit=bit; sensor.textContent=bit+1;
-  sensor.setAttribute("aria-label",`Senzor ${bit+1}`); sensor.setAttribute("aria-pressed","false");
-  sensor.addEventListener("click",()=>{ sensorStates[bit]=!sensorStates[bit]; updateSensorDisplay(); updateHexValue(); });
-  sensorsContainer.appendChild(sensor);
- }
-}
-function updateSensorDisplay() {
- let count=0;
- document.querySelectorAll(".sensor").forEach(sensor=>{
-  const bit=Number(sensor.dataset.bit), isActive=sensorStates[bit];
-  sensor.classList.toggle("active",isActive); sensor.setAttribute("aria-pressed",String(isActive));
-  if(isActive) count++;
- });
- activeCount.textContent=count;
-}
-function saveState() { localStorage.setItem(STORAGE_KEY,hexInput.value); }
-function updateHexValue() {
- let value=0n;
- for(let bit=0;bit<SENSOR_COUNT;bit++) if(sensorStates[bit]) value|=1n<<BigInt(bit);
- hexInput.value=value.toString(16).toUpperCase().padStart(8,"0");
- setInputValidity(true); saveState();
-}
-function setInputValidity(valid,message="") { hexInput.classList.toggle("invalid",!valid); errorElement.textContent=message; }
-function updateSensorsFromHex() {
- const text=hexInput.value.trim().replace(/^0x/i,"").toUpperCase();
- if(!/^[0-9A-F]{1,8}$/.test(text)){ setInputValidity(false,"Neplatná HEX hodnota"); return; }
- const value=BigInt(`0x${text}`);
- for(let bit=0;bit<SENSOR_COUNT;bit++) sensorStates[bit]=(value&(1n<<BigInt(bit)))!==0n;
- updateSensorDisplay(); setInputValidity(true); saveState();
-}
-hexInput.addEventListener("input",()=>{
- hexInput.value=hexInput.value.replace(/^0x/i,"").replace(/[^0-9a-fA-F]/g,"").toUpperCase().slice(0,8);
- updateSensorsFromHex();
-});
-hexInput.addEventListener("blur",()=>{
- if(/^[0-9A-F]{1,8}$/.test(hexInput.value)){ hexInput.value=hexInput.value.padStart(8,"0"); saveState(); }
-});
-resetButton.addEventListener("click",()=>{
- sensorStates.fill(false); hexInput.value="00000000"; updateSensorDisplay(); setInputValidity(true); saveState();
-});
-copyButton.addEventListener("click",async()=>{
- try { await navigator.clipboard.writeText(hexInput.value); copyButton.textContent="Zkopírováno"; }
- catch { hexInput.select(); document.execCommand("copy"); copyButton.textContent="Zkopírováno"; }
- setTimeout(()=>{ copyButton.textContent="Kopírovat HEX"; },1100);
-});
-createSensors();
-const savedHex=localStorage.getItem(STORAGE_KEY);
-if(savedHex&&/^[0-9A-F]{8}$/.test(savedHex)){ hexInput.value=savedHex; updateSensorsFromHex(); }
-else { updateSensorDisplay(); updateHexValue(); }
-if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js"));
-</script>
+  <main>
+    <header>
+      <img src="./mark.svg" alt="" width="38" height="38">
+      <h1>BTK Check</h1>
+      <span class="subtitle">32bitový panel senzorů</span>
+      <div class="utilities">
+        <button id="theme" class="icon" aria-label="Světlý režim" title="Světlý režim">
+          <svg aria-hidden="true"><use href="#sun"/></svg>
+        </button>
+        <button id="helpButton" class="icon" aria-label="Nápověda a zkratky" title="Nápověda a zkratky (?)" aria-haspopup="dialog">
+          <svg aria-hidden="true"><use href="#help"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="panel">
+      <section class="display" aria-label="32bitová hodnota">
+        <div class="readout">
+          <label for="hexInput">Hodnota HEX <svg aria-hidden="true"><use href="#edit"/></svg></label>
+          <div class="hex">
+            <span aria-hidden="true">0x</span>
+            <input id="hexInput" type="text" value="00000000" autocomplete="off" autocapitalize="characters"
+              autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="error">
+          </div>
+        </div>
+        <div class="clipboard">
+          <button id="pasteButton" aria-label="Vložit HEX" title="Vložit HEX ze schránky">
+            <svg aria-hidden="true"><use href="#paste"/></svg><span>Vložit</span>
+          </button>
+          <button id="copyButton" aria-label="Kopírovat HEX" title="Kopírovat HEX">
+            <svg aria-hidden="true"><use href="#copy"/></svg><span>Kopírovat</span>
+          </button>
+        </div>
+        <div id="segments" aria-hidden="true"></div>
+        <div id="error" role="alert"></div>
+      </section>
+
+      <div class="toolbar">
+        <h2 id="gridTitle">Senzory</h2>
+        <span class="counter" aria-live="polite" aria-atomic="true"><b id="activeCount">0</b> / 32 <span>aktivních</span></span>
+        <div class="history">
+          <button id="undoButton" class="icon" aria-label="Zpět" title="Zpět (Ctrl+Z)" disabled><svg aria-hidden="true"><use href="#undo"/></svg></button>
+          <button id="redoButton" class="icon" aria-label="Znovu" title="Znovu (Ctrl+Shift+Z)" disabled><svg aria-hidden="true"><use href="#undo"/></svg></button>
+        </div>
+        <div class="actions">
+          <button id="allButton"><svg aria-hidden="true"><use href="#all"/></svg>Zapnout vše</button>
+          <button id="invertButton"><svg aria-hidden="true"><use href="#invert"/></svg>Invertovat</button>
+          <button id="resetButton"><svg aria-hidden="true"><use href="#reset"/></svg>Vynulovat</button>
+        </div>
+      </div>
+
+      <div id="sensors" role="group" aria-labelledby="gridTitle"></div>
+      <noscript>Pro ovládání panelu je potřeba zapnout JavaScript.</noscript>
+    </div>
+
+    <footer>
+      <span class="storage"><svg aria-hidden="true"><use href="#disk"/></svg><span id="storageStatus">Uloženo v zařízení</span></span>
+      <div class="numbering" role="group" aria-label="Číslování">
+        <span>Číslování</span>
+        <div class="switch">
+          <button id="oneBased" aria-pressed="true" aria-label="Senzory 1 až 32">1–32</button>
+          <button id="zeroBased" aria-pressed="false" aria-label="Bity 0 až 31">0–31</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <form method="dialog">
+      <h2 id="guideTitle">Ovládání panelu</h2>
+      <button class="icon" aria-label="Zavřít" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <p>Senzor 1 odpovídá bitu 0, senzor 32 bitu 31. Přepínač číslování mění jen popisky. Kliknutím přepneš jeden senzor, tažením myši jich nastavíš víc najednou.</p>
+    <p>Klikni na hodnotu a zadej až 8 číslic HEX. Vložit můžeš i <code>0x80000001</code> nebo <code>DW#16#8000_0001</code>. Kopíruje se vždy 8 číslic bez předpony.</p>
+    <dl>
+      <div><dt>Upravit HEX</dt><dd><kbd>H</kbd></dd></div>
+      <div><dt>Potvrdit / zrušit úpravu</dt><dd><kbd>Enter</kbd> / <kbd>Esc</kbd></dd></div>
+      <div><dt>Pohyb mezi senzory</dt><dd><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd></dd></div>
+      <div><dt>Přepnout senzor</dt><dd><kbd>Mezerník</kbd></dd></div>
+      <div><dt>Zpět</dt><dd><kbd class="mod">Ctrl</kbd> + <kbd>Z</kbd></dd></div>
+      <div><dt>Znovu</dt><dd><kbd class="mod">Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd></dd></div>
+      <div><dt>Nápověda</dt><dd><kbd>?</kbd></dd></div>
+    </dl>
+  </dialog>
+  <div id="notice" role="status"></div>
 </body>
 </html>
-

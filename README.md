@@ -1,55 +1,42 @@
-# 32-bit Sensor Panel
+# BTK Check
 
-A simple and lightweight web application for visualizing and editing a 32-bit hexadecimal value using interactive sensor indicators.
+A Czech-language, offline-capable 32-bit sensor panel. Edit a HEX mask or toggle individual sensors. The display, active count and 32 segments update together.
 
-## Features
+## Using the panel
 
-- Interactive visualization of 32 individual bits
-- Click any indicator to toggle its state
-- Automatic conversion between sensor states and hexadecimal value
-- Edit the hexadecimal value directly to update all indicators
-- Reset all bits to zero with one button
-- Responsive layout for desktop and mobile devices
-- Modern dark user interface
-- Copy hexadecimal value to clipboard
-- Remembers the last state using local storage
-- Progressive Web App (PWA) support
-- Can be installed on mobile devices and used offline
+- Sensor 1 is the least significant bit (bit 0). Sensor 32 is bit 31. The numbering switch changes labels only.
+- Click a sensor to toggle it. Drag with the mouse to apply the first sensor’s new state to every sensor you cross. One undo restores the entire stroke.
+- Enter one to eight hexadecimal digits or paste a value such as `0x80000001`, `80 00 00 01` or `DW#16#8000_0001`. Copy always returns eight uppercase digits without a prefix.
+- Use the toolbar to set all bits, invert the mask or clear it. Undo and redo retain up to 100 changes during the current session.
+- The last committed mask, theme and numbering are stored locally when browser storage is available. The mask still uses the original `sensorHex` key.
 
-## How it works
+| HEX | Active sensors |
+| --- | --- |
+| `00000000` | None |
+| `00000001` | 1 |
+| `80000001` | 1 and 32 |
+| `FFFFFFFF` | All 32 |
 
-Each indicator represents one bit of a 32-bit unsigned integer.
+## Keyboard
 
-- Green = bit is set (1)
-- Dark = bit is cleared (0)
+| Keys | Action |
+| --- | --- |
+| H | Select the HEX input |
+| Enter / Escape | Commit or cancel a typed edit |
+| Tab, then arrow keys | Focus the grid and move between sensors |
+| Home / End | Jump to the first or last sensor |
+| Space | Toggle the focused sensor |
+| Ctrl+Z / Ctrl+Shift+Z | Undo or redo a change (use Command on macOS) |
+| ? | Show the in-app guide |
 
-Changing either the indicators or the hexadecimal value instantly updates the other. The **Vynulovat** button clears all 32 bits and sets the value to `00000000`.
+## Running locally
 
-Examples:
+Open `index.html` with its accompanying files, or run `python3 -m http.server 8000` from the repository root and visit [localhost](http://localhost:8000/). No build or package installation is required.
 
-- `00000001` – only bit 0 is active
-- `FFFFFFFF` – all 32 bits are active
-- `80000000` – only the highest bit (bit 31) is active
+Offline installation requires HTTPS or localhost. Load the app online once to cache its assets. When changing the app shell, update the cache version and asset list in `service-worker.js`.
 
-## Use Cases
-
-- PLC programming
-- Industrial automation
-- Digital I/O testing
-- Bit mask debugging
-- Protocol development
-- Embedded systems
-- Educational purposes
-
-## Installation
-
-Open the GitHub Pages version in your browser, or download the repository and open `index.html`. No installation or build process is required.
-
-## Technologies
-
-HTML5, CSS3, Vanilla JavaScript and Progressive Web App (PWA). No frameworks or external libraries are used.
+Run the mask and history tests with `node --test` on Node.js 20 or later.
 
 ## License
 
-MIT License
-
+MIT. The bundled DM Mono subset is distributed under the [SIL Open Font License](fonts/OFL.txt).

@@ -1,11 +1,12 @@
 {
-  "name": "32bit Sensor Panel",
-  "short_name": "Sensor Panel",
+  "name": "BTK Check – 32bitový panel senzorů",
+  "short_name": "BTK Check",
+  "lang": "cs",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#090d18",
-  "theme_color": "#0b1020",
+  "background_color": "#111214",
+  "theme_color": "#111214",
   "icons": [
     {
       "src": "icon-180.png",
